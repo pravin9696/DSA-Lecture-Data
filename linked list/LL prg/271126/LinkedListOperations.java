@@ -16,7 +16,171 @@ class Node {
 
 class MyLinkedList {
 	Node head = null;
+	public void DeleteByValue(int val)
+	{
+		if(head==null)
+		 {
+			 System.out.println("Delete "+val+" from given LL not possible !!!!");
+		 }
+		 else if(val==head.data)
+		 {
+			 Node tt=head;
+			 head=head.next;
+			 tt.next=null;
+			 System.out.println("Node deleted succssfully...");
+		 }
+		 else
+		 {
+			 Node prev=head;
+			 Node curr=head.next;
+			 
+			 while(curr!=null)
+			 {
+				 if(curr.data==val)
+				 {
+					 prev.next=curr.next;
+					  System.out.println("Node deleted succssfully...");
+					  return;					 
+				 }
+				 prev=curr;
+				 curr=curr.next;
+			 }
+			  System.out.println(val+" to Delete from LL not found!!!!");
+			 
+		 }
+	}
+	public void DeletePosition(int pos)
+	{
+		int NodeCount=count();
+		 if(head==null)
+		 {
+			 System.out.println("Delete from given position not possible !!!!");
+		 }
+		 else if(pos<1 || pos>NodeCount)
+		 {
+			System.out.println("Wrong Delete position provided!!!!!"); 
+		 }
+		 else if(pos==1)
+		 {
+			 Node tt=head;
+			 head=head.next;
+			 tt.next=null;
+		 }
+		 else
+		 {
+			 Node temp=head;
+			 Node tt=null;
+			 int i=1;
+			 while(i<pos-1)
+			 {
+				 i++;
+				 temp=temp.next;
+			 }
+			 tt=temp.next;
+			 temp.next=temp.next.next;
+			 tt.next=null;
+			 System.out.println("Node from "+pos+" deleted succssfully..." ); 
+		 }
+	}
+	public void deleteLast()
+	{
+		if(head==null) //LL is empty
+		{
+			System.out.println("Delete last Node not possible !!!!");
+			return;
+			
+		}
+		 if(head.next==null)// only one node in LL
+		{
+			head=null;
+			return;
+		}
+		Node temp=head;
+		 while(temp.next.next!=null)
+		 {
+			 temp=temp.next;
+		 }
+		 temp.next=null;
 
+	}
+	public void deleteFirst()
+          {
+            if(head==null)
+              {
+                System.out.println("LL is empty!!!");
+         
+              }
+               else
+                 {
+                   head=head.next;
+                 }
+            }
+
+	
+ public boolean SearchValue2(int v) 
+   {
+	   int value=v;	   
+	  Node temp=head;
+	  boolean flag=false;
+	  if(head==null)
+	  {
+		  System.out.println("LL is empty!!!!!");
+		  return false;
+	
+	  }
+	  else
+	  {
+	  while(temp!=null)
+	  {
+		  if(temp.data==value)
+		  {
+			  flag=true;
+			  break;
+		  }
+		  else
+		  {
+			  temp=temp.next;
+		  }
+	  }
+	  return flag;
+	  
+	  }
+   }
+   public void SearchValue(int v) 
+   {
+	   int value=v;	   
+	  Node temp=head;
+	  boolean flag=false;
+	  if(head==null)
+	  {
+		  System.out.println("LL is empty!!!!!");
+	
+	  }
+	  else
+	  {
+	  while(temp!=null)
+	  {
+		  if(temp.data==value)
+		  {
+			  flag=true;
+			  break;
+		  }
+		  else
+		  {
+			  temp=temp.next;
+		  }
+	  }
+	  if(flag==true)
+	  {
+		  System.out.println(value+" found...");
+	  }
+	  else
+	  {
+		  System.out.println(value+" Not found!!!");
+	  }
+	  
+	  }
+   }
 	public void displayLL() {
 
 		if (head == null) {
@@ -109,16 +273,19 @@ class LinkedListOperations {
 		MyLinkedList obj = new MyLinkedList();
 		int cc;
 
+				
+		obj.displayLL();
 		obj.insertAtEnd(100);
 		obj.insertAtEnd(200);
 		obj.insertAtEnd(300);
 		obj.insertAtEnd(400);
-		cc = obj.count();
-		System.out.println("Total elements in LL = " + cc);
-		obj.insertAtPosition(999, 6);
+		
 		obj.displayLL();
-		cc = obj.count();
-		System.out.println("Total elements in LL = " + cc);
+		obj.DeleteByValue(2000);
+		obj.displayLL();
+	
+		
+		
 
 	}
 }
