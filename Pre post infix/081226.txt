@@ -1,0 +1,15 @@
+Infix  prefix and postfix
+
+Infix Notation   e.g. a + b
+Prefix Notation   e.g. + a b
+Postfix Notation   e.g. a b +
+            where Operands: a, b, c, d (values or variables)    
+                  Operators: + - * / ^
+
+
+Evaluation of Infix Expressions
+               eg  2 * (5 + 3) / 4          ans =4
+
+Evaluation of Infix Expressions
+                 eg.  253+*4/               ans=4
+
